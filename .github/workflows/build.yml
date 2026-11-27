@@ -1,12 +1,19 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 jobs:
   ios:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen || true
-      - run: chmod +x build.sh && ./build.sh
+      - name: Toolchain
+        run: xcodebuild -version
+      - name: xcodegen
+        run: brew install xcodegen
+      - name: Build
+        run: chmod +x build.sh && ./build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: Sune-ipa
