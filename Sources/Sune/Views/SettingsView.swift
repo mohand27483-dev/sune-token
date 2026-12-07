@@ -1,28 +1,28 @@
-import UIKit
 import SwiftUI
 
 struct SettingsView: View {
-    @EnvironmentObject var store: AccountStore
+    @EnvironmentObject var store: Store
     @Environment(\.dismiss) var dismiss
-    @AppStorage("footerHandle") var handle = "@sune"
+    @AppStorage("handle") private var handle = "Sune"
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("اسم الحقوق") {
-                    TextField("@sune", text: $handle).autocorrectionDisabled()
+                Section("الحقوق") { TextField("Sune", text: $handle) }
+                Section("المظهر") {
+                    HStack { Text("الأيقونة"); Spacer(); Image("logo").resizable().frame(width: 28, height: 28).clipShape(RoundedRectangle(cornerRadius: 7)) }
                 }
-                Section("إدارة") {
-                    Button("نسخ كل التوكنات") {
-                        UIPasteboard.general.string = store.accounts.map(\.token.accessToken).joined(separator: "\n")
-                    }
-                    Button("تحديث كل التوكنات") { Task { await store.refreshAll() } }
+                Section("البيانات") {
+                    HStack { Text("الأقسام"); Spacer(); Text("\(store.folders.count)") }
+                    HStack { Text("التوكنات"); Spacer(); Text("\(store.tokens.count)") }
                 }
-                Section("عن التطبيق") {
+                Section("عن") {
                     HStack { Text("الإصدار"); Spacer(); Text("1.0.0").foregroundStyle(.secondary) }
+                    HStack { Text("حقوق"); Spacer(); Text("© \(handle)") }
                 }
             }
             .navigationTitle("الإعدادات")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("تم") { dismiss() } } }
         }
     }

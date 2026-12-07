@@ -2,8 +2,8 @@ import SwiftUI
 
 @main
 struct SuneApp: App {
-    @StateObject private var store = AccountStore()
+    @StateObject private var store = Store()
     var body: some Scene {
-        WindowGroup { RootView().environmentObject(store).preferredColorScheme(.dark) }
+        WindowGroup { HomeView().environmentObject(store).preferredColorScheme(.dark) }
     }
 }

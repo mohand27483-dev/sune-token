@@ -1,4 +1,4 @@
-﻿name: Sune
+name: Sune
 options:
   bundleIdPrefix: ai.sune
   deploymentTarget:
