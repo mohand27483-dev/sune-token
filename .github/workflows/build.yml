@@ -3,12 +3,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-concurrency:
-  group: sune-build
-  cancel-in-progress: true
 jobs:
   ios:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15-intel, macos-15]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -20,5 +21,5 @@ jobs:
         run: chmod +x build.sh && ./build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Sune-ipa
+          name: ipa-${{ matrix.os }}
           path: Sune.ipa
